@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eBay Listing Automator | Detroit Axle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f5eab;
+            --primary-dark: #0d2b49;
+            --accent: #00d2ff;
+            --bg: #f0f4f8;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            color: #17324d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            width: 95%; /* More width */
+            max-width: 1600px; /* More max width */
+            display: grid;
+            grid-template-columns: 320px 1fr; /* Narrower sidebar */
+            gap: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        @media (max-width: 900px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        h2 { font-weight: 600; margin-top: 0; font-size: 1.25rem; color: var(--primary-dark); }
+
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; opacity: 0.8; }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.5);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(15, 94, 171, 0.1);
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(15, 94, 171, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.3);
+            margin-bottom: 1.5rem;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.6);
+        }
+        .upload-area p { margin: 0.5rem 0 0 0; font-size: 0.9rem; opacity: 0.6; }
+        .upload-area i { font-size: 2rem; color: var(--primary); display: block; margin-bottom: 0.5rem; }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(13, 43, 73, 0.2);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(13, 43, 73, 0.3);
+            filter: brightness(1.1);
+        }
+        .btn:active { transform: translateY(0); }
+
+        .preview-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-pane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .preview-window {
+            background: white;
+            border-radius: 20px;
+            height: 85vh;
+            width: 100%;
+            border: 1px solid rgba(0,0,0,0.1);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        #preview-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .copy-btn {
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .copy-btn:hover { background: var(--primary); color: white; }
+
+        .loader {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        #filename-display {
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .edit-hint {
+            font-size: 0.8rem;
+            opacity: 0.6;
+            margin-bottom: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>eBay Listing Automator</h1>
+        <div style="margin-top: 1rem; font-size: 0.9rem; background: var(--primary-dark); color: white; display: inline-block; padding: 0.4rem 1rem; border-radius: 50px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+            Intranet Access: <strong>http://{{ local_ip }}:{{ port }}</strong>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar Controls -->
+        <aside class="panel">
+            <form id="automator-form">
+                <h2>1. Vehicle Fitment</h2>
+                <div class="upload-area" id="drop-zone">
+                    <strong>Select Excel File</strong>
+                    <p>Click or drag and drop</p>
+                    <input type="file" id="excel-file" name="excel_file" accept=".xlsx, .xls" style="display:none">
+                    <span id="filename-display"></span>
+                </div>
+
+                <h2>2. Recommendations</h2>
+                {% for i in range(1, 5) %}
+                <div class="form-group">
+                    <label>Recommendation Item {{i}}</label>
+                    <input type="text" name="rec{{i}}_id" placeholder="eBay Item ID (e.g. 1234567890)">
+                    <input type="text" name="rec{{i}}_img" placeholder="Image URL" style="margin-top: 5px;">
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn" id="generate-btn">Generate Preview</button>
+            </form>
+        </aside>
+
+        <!-- Main Preview -->
+        <main class="preview-pane">
+            <div class="preview-pane-header">
+                <h2>Live Preview</h2>
+                <button class="copy-btn" id="copy-btn">Copy HTML Code</button>
+            </div>
+            <p class="edit-hint" id="edit-hint">Tip: You can click on any text in the preview to edit it directly!</p>
+            <div class="preview-window">
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Processing...</p>
+                </div>
+                <iframe id="preview-frame"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('excel-file');
+        const filenameDisplay = document.getElementById('filename-display');
+        const form = document.getElementById('automator-form');
+        const previewFrame = document.getElementById('preview-frame');
+        const loader = document.getElementById('loader');
+        const copyBtn = document.getElementById('copy-btn');
+        const editHint = document.getElementById('edit-hint');
+        let generatedHTML = '';
+
+        // File Selection
+        dropZone.onclick = () => fileInput.click();
+        fileInput.onchange = () => {
+            if(fileInput.files.length) filenameDisplay.textContent = fileInput.files[0].name;
+        };
+
+        // Drag and Drop
+        dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+        dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+        dropZone.ondrop = (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if(e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                filenameDisplay.textContent = fileInput.files[0].name;
+            }
+        };
+
+        // Live Sync for Recommendations
+        const setupLiveSync = () => {
+            for(let i=1; i<=4; i++) {
+                const idInput = document.querySelector(`input[name="rec${i}_id"]`);
+                const imgInput = document.querySelector(`input[name="rec${i}_img"]`);
+                
+                const updateLink = () => {
+                    const doc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+                    const linkEl = doc.getElementById(`rec${i}-link`);
+                    if(linkEl) {
+                        const val = idInput.value.trim();
+                        linkEl.href = val ? `https://www.ebay.com/itm/${val}` : '#';
+                        console.log(`Updated link ${i} to: ${linkEl.href}`);
+                    }
+                };
+
+                const updateImg = () => {
+                    const doc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+                    const imgEl = doc.getElementById(`rec${i}-img`);
+                    if(imgEl) {
+                        const val = imgInput.value.trim();
+                        imgEl.src = val ? val : `https://via.placeholder.com/200?text=Item+${i}`;
+                        console.log(`Updated img ${i} to: ${imgEl.src}`);
+                    }
+                };
+
+                idInput.oninput = updateLink;
+                imgInput.oninput = updateImg;
+            }
+        };
+
+        // Form Submission
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            
+            if(!fileInput.files.length) {
+                alert('Please upload an Excel file.');
+                return;
+            }
+
+            loader.style.display = 'block';
+            previewFrame.style.opacity = '0.3';
+
+            try {
+                const response = await fetch('/process', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+
+                if(result.success) {
+                    generatedHTML = result.html;
+                    const blob = new Blob([generatedHTML], { type: 'text/html' });
+                    previewFrame.src = URL.createObjectURL(blob);
+                    
+                    previewFrame.onload = () => {
+                        loader.style.display = 'none';
+                        previewFrame.style.opacity = '1';
+                        editHint.style.display = 'block';
+                        
+                        // Enable Visual Editing
+                        const doc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+                        doc.body.contentEditable = 'true';
+                        
+                        // Add some CSS to the iframe to show it's editable
+                        const style = doc.createElement('style');
+                        style.textContent = '*:focus { outline: 2px dashed rgba(15, 94, 171, 0.4); outline-offset: 2px; }';
+                        doc.head.appendChild(style);
+                    };
+                } else {
+                    alert('Error: ' + result.error);
+                    loader.style.display = 'none';
+                    previewFrame.style.opacity = '1';
+                }
+            } catch (err) {
+                alert('An error occurred: ' + err.message);
+                loader.style.display = 'none';
+                previewFrame.style.opacity = '1';
+            }
+        };
+
+        // Copy Code
+        copyBtn.onclick = () => {
+            // Get the current HTML from the iframe (captures visual edits)
+            const doc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+            if(!doc.body || !doc.body.innerHTML) {
+                alert('Please generate a listing first.');
+                return;
+            }
+            
+            // 1. Get ALL Style tags (from head or body)
+            const allStyles = Array.from(doc.querySelectorAll('style'));
+            let stylesHTML = '';
+            
+            allStyles.forEach(style => {
+                // Filter out the temporary "focus" style we added in index.html
+                if (!style.textContent.includes('*:focus')) {
+                    stylesHTML += style.outerHTML + '\n';
+                }
+            });
+
+            // 2. Clone the body and clean up any edit attributes
+            const bodyClone = doc.body.cloneNode(true);
+            
+            // Remove contentEditable if it was explicitly added to children
+            bodyClone.removeAttribute('contenteditable');
+            const editables = bodyClone.querySelectorAll('[contenteditable]');
+            editables.forEach(el => el.removeAttribute('contenteditable'));
+
+            // 3. Combine Styles + Body content
+            const finalHTML = stylesHTML + bodyClone.innerHTML;
+            
+            // Fallback for non-secure contexts (HTTP via IP)
+            const copyResult = () => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    return navigator.clipboard.writeText(finalHTML);
+                } else {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = finalHTML;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try {
+                        document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        return Promise.resolve();
+                    } catch (err) {
+                        document.body.removeChild(textarea);
+                        return Promise.reject(err);
+                    }
+                }
+            };
+
+            copyResult().then(() => {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                copyBtn.style.background = '#28a745';
+                copyBtn.style.color = 'white';
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.style.background = 'white';
+                    copyBtn.style.color = 'var(--primary)';
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        };
+
+        setupLiveSync();
+    </script>
+</body>
+</html>

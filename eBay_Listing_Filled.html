@@ -1,0 +1,949 @@
+<div style="margin: 0px; padding: 0px; box-sizing: border-box;">
+  <style>
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      color:#17324d;
+      background:#f3f8fd;
+    }
+
+    .dx-shell{
+      background:
+        radial-gradient(circle at top left, rgba(15,94,173,0.12) 0%, rgba(15,94,173,0) 28%),
+        linear-gradient(180deg,#eef5fb 0%, #e6f0f9 52%, #f7fbff 100%);
+      padding:28px 16px;
+    }
+
+    .dx-layout{
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:22px;
+      max-width:1500px;
+      margin:0 auto;
+      color:#17324d;
+    }
+
+    @media(max-width:980px){
+      .dx-layout{grid-template-columns:1fr;}
+    }
+
+    /* LEFT SIDEBAR */
+    .dx-sidebar{
+      background:linear-gradient(180deg,#12395e 0%, #174a79 100%);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:24px;
+      padding:18px;
+      box-shadow:0 22px 44px rgba(13,43,73,0.18);
+    }
+
+    .dx-sidebar-title{
+      text-align:center;
+      font-size:21px;
+      margin:0 0 12px 0;
+      color:#ffffff;
+      letter-spacing:0.2px;
+    }
+
+    details.dx-sidebar-group{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:15px;
+      margin:8px 0;
+      overflow:hidden;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    details.dx-sidebar-group summary{
+      cursor:pointer;
+      padding:13px 14px;
+      font-weight:700;
+      color:#ffffff;
+      list-style:none;
+      position:relative;
+    }
+
+    details.dx-sidebar-group summary::-webkit-details-marker{display:none;}
+
+    details.dx-sidebar-group summary:after{
+      content:"+";
+      position:absolute;
+      right:14px;
+      top:9px;
+      font-size:18px;
+      opacity:0.9;
+    }
+
+    details.dx-sidebar-group[open] summary:after{
+      content:"−";
+    }
+
+    details.dx-sidebar-group ul{
+      list-style:none;
+      padding:0 16px 12px 16px;
+      margin:0;
+    }
+
+    details.dx-sidebar-group li{margin:7px 0;}
+
+    details.dx-sidebar-group a{
+      color:#dcecff;
+      font-weight:700;
+      text-decoration:none;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    details.dx-sidebar-group a:hover{
+      color:#ffffff;
+      text-decoration:underline;
+    }
+
+    .dx-related{
+      margin-top:18px;
+      display:grid;
+      gap:14px;
+    }
+
+    .dx-thumb-wrap{
+      display:block;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.14);
+      box-shadow:0 12px 26px rgba(0,0,0,0.16);
+      background:rgba(255,255,255,0.06);
+    }
+
+    .dx-thumb{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+      display:block;
+    }
+
+    /* RIGHT CONTENT */
+    .dx-content{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .dx-card{
+      background:#ffffff;
+      color:#17324d;
+      border:1px solid #d6e4f1;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 22px 42px rgba(13,43,73,0.12);
+    }
+
+    /* HERO */
+    .dx-hero{
+      position:relative;
+      min-height:470px;
+      overflow:hidden;
+      background:linear-gradient(135deg,#0d2b49 0%, #0f5eab 100%);
+    }
+
+    .dx-hero-img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      object-position:center center;
+      display:block;
+      filter:saturate(1.02) contrast(1.02);
+    }
+
+    .dx-hero-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        180deg,
+        rgba(4,20,35,0.03) 0%,
+        rgba(4,20,35,0.12) 42%,
+        rgba(4,20,35,0.40) 100%
+      );
+    }
+
+    .dx-hero-content{
+      position:relative;
+      z-index:2;
+      min-height:470px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      padding:34px 34px 28px 34px;
+      color:#ffffff;
+    }
+
+    .dx-eyebrow{
+      display:inline-block;
+      width:max-content;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.14);
+      border:1px solid rgba(255,255,255,0.16);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:1.4px;
+      font-weight:700;
+      margin-bottom:14px;
+      color:#f2f8ff;
+      backdrop-filter:blur(4px);
+    }
+
+    .dx-hero-content h1{
+      margin:0 0 12px 0;
+      font-size:38px;
+      line-height:1.14;
+      color:#ffffff;
+      max-width:860px;
+      text-shadow:0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .dx-hero-content p{
+      margin:0;
+      max-width:760px;
+      font-size:16px;
+      line-height:1.75;
+      color:#e8f2fb;
+    }
+
+    .dx-badges{
+      position:relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      padding:0 26px 26px 26px;
+      margin-top:-18px;
+    }
+
+    @media(max-width:900px){
+      .dx-badges{grid-template-columns:repeat(2,1fr);}
+    }
+
+    @media(max-width:560px){
+      .dx-badges{grid-template-columns:1fr;}
+    }
+
+    .dx-badge{
+      background:linear-gradient(180deg,#ffffff 0%, #f4f9ff 100%);
+      border:1px solid #d6e5f2;
+      border-radius:18px;
+      padding:15px 14px;
+      text-align:center;
+      font-size:14px;
+      line-height:1.5;
+      font-weight:700;
+      color:#14395e;
+      box-shadow:0 12px 24px rgba(9,28,48,0.08);
+    }
+
+    /* INFO CARDS */
+    .dx-grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    @media(max-width:900px){
+      .dx-grid-2{grid-template-columns:1fr;}
+    }
+
+    .dx-box{
+      position:relative;
+      background:linear-gradient(180deg,#ffffff 0%, #f5faff 100%);
+      color:#17324d;
+      border:1px solid #d7e5f2;
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 16px 32px rgba(13,43,73,0.09);
+      overflow:hidden;
+    }
+
+    .dx-box:before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:5px;
+      background:linear-gradient(90deg,#0d2b49 0%, #0f5eab 100%);
+    }
+
+    .dx-box h2{
+      margin:0 0 14px 0;
+      font-size:24px;
+      color:#0d2b49;
+    }
+
+    .dx-box p{
+      margin:0;
+      line-height:1.75;
+      font-size:15px;
+      color:#476179;
+    }
+
+    .dx-checklist{
+      list-style:none;
+      margin:0;
+      padding:0;
+      display:grid;
+      gap:10px;
+    }
+
+    .dx-checklist li{
+      margin:0;
+      padding:12px 14px 12px 38px;
+      position:relative;
+      line-height:1.65;
+      color:#36516b;
+      font-size:15px;
+      background:#ffffff;
+      border:1px solid #e1ecf6;
+      border-radius:14px;
+    }
+
+    .dx-checklist li:before{
+      content:"✓";
+      position:absolute;
+      left:14px;
+      top:11px;
+      color:#0f5eab;
+      font-weight:700;
+    }
+
+    /* FITMENT */
+    .dx-fitment{
+      background:
+        radial-gradient(circle at top right, rgba(15,94,173,0.10) 0%, rgba(15,94,173,0) 28%),
+        linear-gradient(180deg,#f8fbff 0%, #edf5fc 100%);
+      border:1px solid #d7e4f0;
+      border-radius:24px;
+      padding:24px;
+      color:#17324d;
+      box-shadow:0 18px 40px rgba(13,43,73,0.10);
+    }
+
+    .dx-fitment h2{
+      margin:0 0 8px 0;
+      font-size:28px;
+      color:#0d2b49;
+    }
+
+    .dx-fitment-sub{
+      margin:0 0 20px 0;
+      font-size:14px;
+      line-height:1.75;
+      color:#60778d;
+    }
+
+    .dx-fitment-accordion{
+      display:grid;
+      gap:16px;
+    }
+
+    .dx-fitment-year{
+      border:1px solid #d8e5f1;
+      border-radius:18px;
+      overflow:hidden;
+      background:#ffffff;
+      box-shadow:0 10px 24px rgba(13,43,73,0.06);
+    }
+
+    .dx-fitment-year-title{
+      margin:0;
+      padding:14px 16px;
+      background:linear-gradient(90deg,#0d2b49 0%, #0f5eab 100%);
+      color:#ffffff;
+      font-size:16px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+
+    .dx-fitment-table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      background:#ffffff;
+    }
+
+    .dx-fitment-table th{
+      background:#eaf3fb;
+      color:#14395e;
+      text-align:left;
+      padding:12px 14px;
+      font-size:13px;
+      font-weight:800;
+      text-transform:uppercase;
+      letter-spacing:0.8px;
+      border-bottom:1px solid #dce8f2;
+    }
+
+    .dx-fitment-table td{
+      padding:12px 14px;
+      font-size:13px;
+      line-height:1.6;
+      color:#111111;
+      border-bottom:1px solid #ecf2f8;
+      vertical-align:top;
+      background:#ffffff;
+    }
+
+    .dx-fitment-table tbody tr:nth-child(even) td{
+      background:#f7fbff;
+    }
+
+    .dx-fitment-table tbody tr:hover td{
+      background:#eef6ff;
+      transition:0.2s ease;
+    }
+
+    .dx-fitment-table tr:last-child td{
+      border-bottom:none;
+    }
+
+    .dx-fitment-table td.make{
+      font-weight:800;
+      color:#111111;
+      width:18%;
+    }
+
+    .dx-fitment-table td.model{
+      font-weight:800;
+      color:#111111;
+      width:22%;
+    }
+
+    .dx-fitment-table td.notes,
+    .dx-fitment-note{
+      color:#111111;
+      font-weight:800;
+    }
+
+    .dx-fitment-note strong{
+  color:#inherit;
+  font-weight:inherit;
+}
+    }
+
+    /* STEPS */
+    .dx-steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .dx-step{
+      background:linear-gradient(180deg,#ffffff 0%, #f5faff 100%);
+      border:1px solid #d8e5f2;
+      border-radius:22px;
+      padding:22px;
+      box-shadow:0 14px 28px rgba(13,43,73,0.08);
+    }
+
+    .dx-step-num{
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#0d2b49 0%, #0f5eab 100%);
+      color:#ffffff;
+      font-weight:800;
+      margin-bottom:14px;
+      box-shadow:0 10px 20px rgba(15,94,173,0.20);
+    }
+
+    .dx-step h3{
+      margin:0 0 10px 0;
+      font-size:20px;
+      color:#0d2b49;
+    }
+
+    .dx-step p{
+      margin:0;
+      font-size:15px;
+      line-height:1.75;
+      color:#4d657d;
+    }
+
+    /* NOTICE / FOOTER */
+    .dx-notice{
+      background:linear-gradient(180deg,#ebf5ff 0%, #dfeefd 100%);
+      border:1px solid #c8def3;
+      border-left:6px solid #0f5eab;
+      border-radius:18px;
+      padding:18px 20px;
+      font-size:14px;
+      line-height:1.75;
+      color:#24425f;
+      box-shadow:0 12px 24px rgba(13,43,73,0.07);
+    }
+
+    .dx-footer{
+      background:linear-gradient(135deg,#12395e 0%, #0f5eab 100%);
+      border-radius:24px;
+      padding:28px;
+      color:#ffffff;
+      box-shadow:0 20px 40px rgba(13,43,73,0.16);
+    }
+
+    .dx-footer h2{
+      margin:0 0 12px 0;
+      font-size:28px;
+      color:#ffffff;
+    }
+
+    .dx-footer p{
+      margin:0;
+      font-size:15px;
+      line-height:1.85;
+      color:#e9f3ff;
+      max-width:900px;
+    }
+
+    /* MOBILE */
+    @media(max-width:900px){
+      .dx-steps{grid-template-columns:1fr;}
+    }
+
+    @media(max-width:760px){
+      .dx-shell{padding:16px 10px;}
+      .dx-sidebar,.dx-card,.dx-box,.dx-fitment,.dx-step,.dx-footer{border-radius:18px;}
+      .dx-hero,
+      .dx-hero-content{min-height:360px;}
+      .dx-hero-content{padding:22px 18px 18px 18px;}
+      .dx-hero-content h1{font-size:28px;}
+      .dx-fitment{padding:16px;}
+      .dx-fitment-year-title{padding:12px 14px;font-size:15px;}
+      .dx-fitment-table th,
+      .dx-fitment-table td{padding:10px 11px;font-size:12px;}
+    }
+
+  </style>
+
+  <div class="dx-shell" style="">
+    <div class="dx-layout" style="">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="dx-sidebar" style="font-family: Arial, sans-serif;">
+        <h2 class="dx-sidebar-title">Shop by Category</h2>
+
+        <details class="dx-sidebar-group">
+          <summary>Car Wash Kit</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Applicator-Pad/_i.html?store_cat=41831734010">Applicator Pad</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Bucket/_i.html?store_cat=41832392010">Bucket</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Car-Soap/_i.html?store_cat=41908372010">Car Soap</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Car-Wash-Glove/_i.html?store_cat=41837917010">Car Wash Glove</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Carpet-Upholstery-Cleaner/_i.html?store_cat=41957198010">Carpet &amp; Upholstery Cleaner</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Cyclone-Dirt-Trap/_i.html?store_cat=41895461010">Cyclone Dirt Trap</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Degreaser/_i.html?store_cat=41908371010">Degreaser</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Foam-Blaster/_i.html?store_cat=41821159010">Foam Blaster</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Glass-Cleaner/_i.html?store_cat=41908373010">Glass Cleaner</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Glass-Towels/_i.html?store_cat=41837915010">Glass Towels</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Hand-Soap/_i.html?store_cat=41909366010">Hand Soap</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Interior-Speed-Detailer/_i.html?store_cat=41957193010">Interior Speed Detailer</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Leather-Brush/_i.html?store_cat=41821882010">Leather Brush</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Leather-Cleaner/_i.html?store_cat=41957197010">Leather Cleaner</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Leather-Conditioner/_i.html?store_cat=41957196010">Leather Conditioner</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Multipurpose-Towels/_i.html?store_cat=41837914010">Multipurpose Towels</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Tire-Shine/_i.html?store_cat=41957195010">Tire Shine</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Wheel-and-Body-Brush/_i.html?store_cat=41821160010">Wheel &amp; Body Brush</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Wheel-Brush/_i.html?store_cat=41821883010">Wheel Brush</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Wheel-Cleaner/_i.html?store_cat=41957194010">Wheel Cleaner</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Braking System</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Brake-Caliper/_i.html?store_cat=35877167010">Brake Caliper</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Brake-Pad-Rotor-Kit/_i.html?store_cat=24219474010">Brake Pad &amp; Rotor Kit</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Brake-Pads/_i.html?store_cat=24219473010">Brake Pads</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Brake-Rotors/_i.html?store_cat=24219472010">Brake Rotors</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Suspension System</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Bare-Struts/_i.html?store_cat=4370949010">Bare Struts</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Quick-Install-Ready-Struts/_i.html?store_cat=3326488010">Quick Install Ready Struts</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Shocks/_i.html?store_cat=4475565010">Shocks</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Control-Arms/_i.html?store_cat=3326589010">Control Arms</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Ball-Joints/_i.html?store_cat=4475514010">Ball Joints</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Suspension-Linkage/_i.html?store_cat=4475513010">Suspension Linkage</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Steering-Knuckles/_i.html?store_cat=3326593010">Steering Knuckles</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Tie-Rods/_i.html?store_cat=9363648010">Tie Rods</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Steering System</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Rack-Pinions/_i.html?store_cat=1707438010">Rack &amp; Pinions</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Steering-Linkage/_i.html?store_cat=3326579010">Steering Linkage</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Intermediate-Steering-Shaft/_i.html?store_cat=41882219010">Intermediate Steering Shaft</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Power-Steering-Pump/_i.html?store_cat=40826191010">Power Steering Pump</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Gear-Boxes/_i.html?store_cat=3326558010">Gear Boxes</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Drivetrain</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Axles/_i.html?store_cat=4463505010">Axles</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Drive-Shaft-Kits/_i.html?store_cat=3326592010">Drive Shaft Kits</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Drive-Shafts/_i.html?store_cat=4360147010">Drive Shafts</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Wheel-Bearing-and-Hub-Assembly/_i.html?store_cat=1707437010">Wheel Bearing &amp; Hub Assembly</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Wheel-hub-Bearings/_i.html?store_cat=34036774010">Wheel Hub Bearings</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Wheel-Lug-Nut/_i.html?store_cat=36478834010">Wheel Lug Nut</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Electrical &amp; Engine</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Alternator/_i.html?store_cat=41888074010">Alternator</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Starter/_i.html?store_cat=41888075010">Starter</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Fuel-Pumps/_i.html?store_cat=4244152010">Fuel Pumps</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Tires</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Tires/_i.html?store_cat=41113965010">All Tires</a></li>
+          </ul>
+        </details>
+
+        <details class="dx-sidebar-group">
+          <summary>Miscellaneous</summary>
+          <ul>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Boot/_i.html?store_cat=41960490010">Boot</a></li>
+            <li><a href="https://www.ebay.com/str/detroitaxle/Other/_i.html?store_cat=1">Other</a></li>
+          </ul>
+        </details>
+
+        <h2 class="dx-sidebar-title" style="margin-top:24px;">You Might Also Be Interested In</h2>
+        <div class="dx-related">
+          <a class="dx-thumb-wrap" href="https://www.ebay.com/itm/165244136943">
+            <img class="dx-thumb" src="https://i.ebayimg.com/images/g/~YkAAOSwC11kBUnr/s-l1600.webp" alt="Related Item 1">
+          </a>
+          <a class="dx-thumb-wrap" href="https://www.ebay.com/itm/166585392297">
+            <img class="dx-thumb" src="https://i.ebayimg.com/images/g/QogAAOSwd9Nm0Dft/s-l1600.webp" alt="Related Item 2">
+          </a>
+          <a class="dx-thumb-wrap" href="https://www.ebay.com/itm/151964895287">
+            <img class="dx-thumb" src="https://i.ebayimg.com/images/g/MFcAAOSwy0toUSRU/s-l1600.webp" alt="Related Item 3">
+          </a>
+          <a class="dx-thumb-wrap" href="https://www.ebay.com/itm/171347906660">
+            <img class="dx-thumb" src="https://i.ebayimg.com/images/g/qXQAAOSwAL1oRowo/s-l1600.webp" alt="Related Item 4">
+          </a>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN -->
+      <section class="dx-content">
+
+        <div class="dx-card">
+          <div class="dx-hero">
+            <img class="dx-hero-img" src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/e5141930-60f9-46db-8ed9-ff7c02f6d23a.__CR0,94,1464,600_PT0_SX1464_V1___.jpg" alt="Detroit Axle Hero Image">
+            <div class="dx-hero-overlay"></div>
+
+            <div class="dx-hero-content">
+              <div class="dx-eyebrow">Detroit Axle PREMIUM AUTO PARTS</div>
+              <h1>Performance You Can Count On</h1>
+              <p>Engineered for dependable performance, precise fitment, and long-lasting durability.</p>
+            </div>
+          </div>
+
+          <div class="dx-badges">
+            <div class="dx-badge">Direct Fit Replacement</div>
+            <div class="dx-badge">Built for Reliable Performance</div>
+            <div class="dx-badge">Quality-Tested Components</div>
+            <div class="dx-badge">Fast Shipping from Detroit Axle</div>
+          </div>
+        </div>
+
+        <div class="dx-grid-2">
+          <div class="dx-box">
+            <h2>Kit Includes</h2>
+            <ul class="dx-checklist">
+              <li>(1) Set Premium Ceramic Brake Pads w/Hardware P-1057</li>
+            </ul>
+          </div>
+
+          <div class="dx-box">
+            <h2>Product Specifications</h2>
+            <ul class="dx-checklist">
+              <li>Spec 1</li>
+              <li>Spec 2</li>
+              <li>Spec 3</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dx-fitment">
+          <h2>Fitment Information</h2>
+          <p class="dx-fitment-sub">
+            Please review the year, make, model, and notes below to confirm compatibility before purchase.
+          </p>
+
+          <div class="dx-fitment-accordion">
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2023</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">3.6L AWD or 5.7L (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT, R/T, & SXT RWD (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">GT & R/T (w/ Dual Piston Front & 320mm Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2022</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT, R/T, & SXT RWD (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">GT & R/T (w/ Dual Piston Front & 320mm Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2021</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT, R/T, & SXT RWD (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">GT & R/T (w/ Dual Piston Front & 320mm Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2020</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT, R/T, & SXT RWD (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">GT & R/T (w/ Dual Piston Front & 320mm Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2019</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT, R/T, & SXT RWD (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">GT & R/T (w/ Dual Piston Front & 320mm Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2018</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T & T/A (w/ Dual Piston Front & 320mm Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT Plus (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">Daytona;  GT;  GT Plus;  R/T</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2017</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">GT;  R/T;  T/A</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT & SXT Plus (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  Daytona;  SE w/ AWD;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2016</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T;  R/T Plus;  R/T Shaker;  R/T Plus Shaker</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT & SXT Plus (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  R/T Road & Track;  SE w/ AWD;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2015</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T;  R/T Plus</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT & SXT Plus (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  R/T Road & Track;  SE w/ AWD;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2014</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T;  Rallye Redline</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2013</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SE w/ 3.6L V6 AWD;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2012</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T;  R/T Classic</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SXT & SXT Plus (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SXT Plus w/ AWD;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2011</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">SE (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2010</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2009</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHALLENGER</td><td class="notes dx-fitment-note">R/T</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SXT w/ AWD</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2008</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SXT w/ AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SE (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">MAGNUM</td><td class="notes dx-fitment-note">Models with Dual Piston front caliper;  Except Police</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2007</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T;  SXT w/ AWD</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">SE (w/ Dual Piston Front & 320mm Vented Rear)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">MAGNUM</td><td class="notes dx-fitment-note">Models with Dual Piston front caliper;  Except Police</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2006</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">CHARGER</td><td class="notes dx-fitment-note">R/T</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">MAGNUM</td><td class="notes dx-fitment-note">Models with Dual Piston front caliper;  Except Police</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="dx-fitment-year">
+              <h3 class="dx-fitment-year-title">2005</h3>
+              <table class="dx-fitment-table">
+                <thead><tr><th>Make</th><th>Model</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td class="make">CHRYSLER</td><td class="model">300</td><td class="notes dx-fitment-note">V8 5.7L or AWD V6 (Dual Piston Front Calipers)</td></tr>
+                  <tr><td class="make">DODGE</td><td class="model">MAGNUM</td><td class="notes dx-fitment-note">Models with Dual Piston front caliper</td></tr>
+                </tbody>
+              </table>
+            </div>
+        </div>
